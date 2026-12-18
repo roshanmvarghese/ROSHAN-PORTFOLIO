@@ -79,25 +79,34 @@ async function readFromKv(
     headers: { Authorization: `Bearer ${kv.token}` },
     cache: "no-store",
   });
-  if (!res.ok) return null;
+  if (!res.ok) {
+    throw new Error(`KV read failed: ${res.status}`);
+  }
   const data = (await res.json()) as { result?: string | null };
   if (!data.result) return null;
-  return JSON.parse(data.result) as AnalyticsState;
+  let parsed: unknown = JSON.parse(data.result);
+  if (typeof parsed === "string") {
+    parsed = JSON.parse(parsed);
+  }
+  return { ...DEFAULT_STATE(), ...(parsed as AnalyticsState) };
 }
 
 async function writeToKv(
   kv: { url: string; token: string },
   state: AnalyticsState
 ): Promise<void> {
-  await fetch(`${kv.url}/set/${KV_KEY}`, {
+  const res = await fetch(kv.url, {
     method: "POST",
     headers: {
       Authorization: `Bearer ${kv.token}`,
       "Content-Type": "application/json",
     },
-    body: JSON.stringify(JSON.stringify(state)),
+    body: JSON.stringify(["SET", KV_KEY, JSON.stringify(state)]),
     cache: "no-store",
   });
+  if (!res.ok) {
+    throw new Error(`KV write failed: ${res.status}`);
+  }
 }
 
 async function loadState(): Promise<{
