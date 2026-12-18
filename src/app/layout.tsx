@@ -7,6 +7,11 @@ export const metadata: Metadata = {
   title: "Roshan M Varghese — Enterprise Application & Full-Stack Developer",
   description:
     "Luxury developer portfolio of Roshan M Varghese. Enterprise LIMS, QMS, CRM & System Integration engineer crafting resilient backends and refined web experiences.",
+  icons: {
+    icon: "/icon.svg",
+    shortcut: "/icon.svg",
+    apple: "/icon.svg",
+  },
   keywords: [
     "Roshan M Varghese",
     "Enterprise Application Developer",
