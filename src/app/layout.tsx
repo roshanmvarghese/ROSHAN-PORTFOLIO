@@ -4,9 +4,9 @@ import { MotionProvider } from "@/components/MotionPrimitives";
 import { VisitorTracker } from "@/components/VisitorTracker";
 
 export const metadata: Metadata = {
-  title: "Roshan M Varghese — Enterprise Application & Full-Stack Developer",
+  title: "Roshan M Varghese — Software Developer & Systems Architect",
   description:
-    "Luxury developer portfolio of Roshan M Varghese. Enterprise LIMS, QMS, CRM & System Integration engineer crafting resilient backends and refined web experiences.",
+    "Personal portfolio of Roshan M Varghese — Enterprise Application Developer (LIMS, QMS, CRM, SI) building AI-integrated web apps, e-commerce platforms, and polyglot software systems.",
   icons: {
     icon: "/icon.svg",
     shortcut: "/icon.svg",

@@ -1,8 +1,17 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
-import { ArrowDownRight, ArrowUpRight, Layers, Mail, ShieldCheck } from "lucide-react";
+import React, { useRef, useState } from "react";
+import { AnimatePresence, motion, useScroll, useTransform } from "framer-motion";
+import {
+  ArrowDownRight,
+  ArrowUpRight,
+  Bot,
+  Cpu,
+  Globe,
+  Layers,
+  Mail,
+  ShieldCheck,
+} from "lucide-react";
 import {
   GITHUB_URL,
   LINKEDIN_URL,
@@ -16,15 +25,59 @@ import {
   AppleScrollStage,
 } from "./MotionPrimitives";
 
+const domainPillars = [
+  {
+    id: "enterprise",
+    label: "Enterprise & SI",
+    icon: ShieldCheck,
+    headline: "LIMS • QMS • CRM • System Integration",
+    summary:
+      "Production enterprise engineering at LQMS Software Solutions—automating multi-system workflows and supporting UAE international client deployments.",
+    tags: ["ASP.NET Core", "C#", "VB.NET", "MS SQL Server", "REST APIs"],
+  },
+  {
+    id: "ai",
+    label: "AI Integration",
+    icon: Bot,
+    headline: "LLM Workflows • Smart Assistants • Automation",
+    summary:
+      "Embedding practical AI capabilities directly into web apps, customer portals, and business pipelines to cut manual effort and accelerate decisions.",
+    tags: ["AI Chatbots", "LLM APIs", "Smart Search", "Workflow Automation"],
+  },
+  {
+    id: "commerce",
+    label: "Web & E-Commerce",
+    icon: Globe,
+    headline: "Storefronts • Client Websites • Web Apps",
+    summary:
+      "Crafting fast, conversion-focused e-commerce platforms, bespoke commercial websites, and interactive full-stack web apps built for every screen.",
+    tags: ["Next.js", "React", "E-Commerce", "Framer Motion", "Responsive UI"],
+  },
+  {
+    id: "polyglot",
+    label: "Any-Language Stack",
+    icon: Cpu,
+    headline: "Polyglot Backend • PostgreSQL • Docker",
+    summary:
+      "Adaptable across any programming language or runtime required—architecting modular APIs, tuned relational databases, and containerized deployments.",
+    tags: ["Node.js", "TypeScript", "Python", "PostgreSQL", "Docker", "Azure"],
+  },
+] as const;
+
 export function HeroSection() {
   const sectionRef = useRef<HTMLElement>(null);
+  const [activePillar, setActivePillar] = useState<string>("enterprise");
+
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ["start start", "end start"],
   });
 
-  const headlineY = useTransform(scrollYProgress, [0, 1], [0, -45]);
+  const headlineY = useTransform(scrollYProgress, [0, 1], [0, -42]);
   const headlineOpacity = useTransform(scrollYProgress, [0, 0.75], [1, 0.2]);
+
+  const currentPillar =
+    domainPillars.find((p) => p.id === activePillar) ?? domainPillars[0];
 
   return (
     <section
@@ -32,12 +85,12 @@ export function HeroSection() {
       ref={sectionRef}
       className="relative min-h-screen flex flex-col justify-center pt-28 pb-16 sm:pt-36 sm:pb-24 px-4 sm:px-6 overflow-hidden"
     >
-      {/* Breathing Apple-style Radial Ambient Aurora */}
+      {/* Breathing Ambient Radial Aurora */}
       <motion.div
         aria-hidden="true"
         animate={{
           scale: [1, 1.08, 1],
-          opacity: [0.5, 0.8, 0.5],
+          opacity: [0.48, 0.78, 0.48],
         }}
         transition={{
           duration: 8,
@@ -47,11 +100,11 @@ export function HeroSection() {
         className="pointer-events-none absolute -top-32 left-1/2 -translate-x-1/2 w-[900px] h-[520px] rounded-full blur-[120px]"
         style={{
           background:
-            "radial-gradient(circle, rgba(212,175,55,0.20) 0%, rgba(41,151,255,0.12) 45%, transparent 72%)",
+            "radial-gradient(circle, rgba(212,175,55,0.22) 0%, rgba(41,151,255,0.10) 48%, transparent 74%)",
         }}
       />
 
-      {/* Subtle Architectural Grid */}
+      {/* Architectural Grid */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 opacity-[0.045]"
@@ -67,7 +120,7 @@ export function HeroSection() {
       />
 
       <div className="relative z-10 mx-auto max-w-6xl w-full">
-        {/* Centered Apple Keynote Hero Copy */}
+        {/* Centered Signature Identity Copy */}
         <motion.div
           style={{ y: headlineY, opacity: headlineOpacity }}
           className="text-center max-w-4xl mx-auto"
@@ -84,7 +137,9 @@ export function HeroSection() {
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400" />
               </span>
-              <span>{profile.name} • Software Developer at LQMS</span>
+              <span>
+                {profile.name} • Kottayam, Kerala • Software Developer
+              </span>
             </div>
           </motion.div>
 
@@ -92,12 +147,12 @@ export function HeroSection() {
             initial={{ opacity: 0, y: 36, filter: "blur(12px)", scale: 0.97 }}
             animate={{ opacity: 1, y: 0, filter: "blur(0px)", scale: 1 }}
             transition={{ duration: 0.95, delay: 0.08, ease: APPLE_EASE }}
-            className="font-display text-4xl sm:text-6xl md:text-7xl lg:text-[5.5rem] font-semibold tracking-[-0.04em] leading-[1.02] text-gradient-luxury"
+            className="font-display text-4xl sm:text-6xl md:text-7xl lg:text-[5.25rem] font-semibold tracking-[-0.04em] leading-[1.03] text-gradient-luxury"
           >
-            Enterprise Precision.
+            Systems Built to Scale.
             <br />
             <span className="text-gradient-champagne">
-              Crafted for the Web.
+              Experiences Built to Last.
             </span>
           </motion.h1>
 
@@ -118,7 +173,7 @@ export function HeroSection() {
             systems across any language or stack.
           </motion.p>
 
-          {/* Keynote CTAs */}
+          {/* Direct Actions */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -176,38 +231,92 @@ export function HeroSection() {
           </motion.div>
         </motion.div>
 
-        {/* 3D Scroll-Tilting Apple Hardware Glass Stage */}
+        {/* Bespoke Roshan Interactive Engineering Console (Scroll-Tilted 3D Stage) */}
         <AppleScrollStage className="mt-14 sm:mt-16">
           <motion.div
             initial={{ opacity: 0, y: 44 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, delay: 0.4, ease: APPLE_EASE }}
-            className="rounded-[2rem] bg-titanium-900/85 apple-border shadow-apple-card overflow-hidden"
+            className="rounded-[2rem] bg-titanium-900/90 apple-border shadow-apple-card overflow-hidden"
           >
-            {/* macOS Style Chrome Header */}
-            <div className="flex flex-wrap items-center justify-between gap-4 px-6 sm:px-8 py-4 border-b border-white/[0.07] bg-white/[0.02]">
-              <div className="flex items-center gap-3">
-                <div className="flex items-center gap-1.5">
-                  <span className="h-2.5 w-2.5 rounded-full bg-zinc-600/80" />
-                  <span className="h-2.5 w-2.5 rounded-full bg-zinc-600/80" />
-                  <span className="h-2.5 w-2.5 rounded-full bg-zinc-600/80" />
-                </div>
-                <div className="h-4 w-px bg-white/10 mx-1 hidden sm:block" />
-                <div className="flex items-center gap-2">
-                  <Layers className="w-4 h-4 text-champagne-300" />
-                  <span className="text-xs font-medium text-zinc-300">
-                    Production Engineering Telemetry
-                  </span>
-                </div>
+            {/* Interactive Domain Selector Bar */}
+            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 px-6 sm:px-8 py-4 border-b border-white/[0.07] bg-white/[0.02]">
+              <div className="flex items-center gap-2.5">
+                <span className="h-7 w-7 rounded-xl bg-champagne-400/15 border border-champagne-400/30 flex items-center justify-center text-champagne-300">
+                  <Layers className="w-3.5 h-3.5" />
+                </span>
+                <span className="text-xs font-mono uppercase tracking-[0.16em] text-zinc-300">
+                  Roshan&apos;s Engineering Blueprint
+                </span>
               </div>
 
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.04] border border-white/[0.08] text-[11px] text-zinc-300">
-                <ShieldCheck className="w-3.5 h-3.5 text-champagne-300" />
-                <span>AI Integration • Any Language • Web &amp; E-Commerce • .NET / Node</span>
+              <div className="flex flex-wrap gap-1.5">
+                {domainPillars.map((pillar) => {
+                  const Icon = pillar.icon;
+                  const active = activePillar === pillar.id;
+                  return (
+                    <button
+                      key={pillar.id}
+                      type="button"
+                      onClick={() => setActivePillar(pillar.id)}
+                      className={`relative inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors ${
+                        active ? "text-black" : "text-zinc-400 hover:text-white"
+                      }`}
+                    >
+                      {active && (
+                        <motion.span
+                          layoutId="hero-pillar-pill"
+                          transition={{
+                            type: "spring",
+                            stiffness: 380,
+                            damping: 30,
+                          }}
+                          className="absolute inset-0 rounded-full bg-champagne-200"
+                        />
+                      )}
+                      <Icon className="relative z-10 w-3.5 h-3.5" />
+                      <span className="relative z-10">{pillar.label}</span>
+                    </button>
+                  );
+                })}
               </div>
             </div>
 
-            {/* Animated Metrics Grid */}
+            {/* Active Pillar Spotlight */}
+            <div className="px-6 sm:px-9 pt-6 pb-6 border-b border-white/[0.06] bg-black/25">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={currentPillar.id}
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -8 }}
+                  transition={{ duration: 0.28, ease: APPLE_EASE }}
+                  className="flex flex-col lg:flex-row lg:items-center justify-between gap-5"
+                >
+                  <div className="space-y-1.5 max-w-2xl">
+                    <p className="text-[11px] font-mono uppercase tracking-[0.18em] text-champagne-300">
+                      {currentPillar.headline}
+                    </p>
+                    <p className="text-sm sm:text-base text-zinc-300 leading-relaxed">
+                      {currentPillar.summary}
+                    </p>
+                  </div>
+
+                  <div className="flex flex-wrap gap-1.5 lg:justify-end">
+                    {currentPillar.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="px-3 py-1 rounded-full bg-white/[0.05] border border-white/[0.09] text-xs font-mono text-zinc-200"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </motion.div>
+              </AnimatePresence>
+            </div>
+
+            {/* Verified CV Impact Metrics */}
             <div className="p-6 sm:p-9 grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
               {impactMetrics.map((metric, idx) => (
                 <div key={metric.label} className="space-y-2">
@@ -223,8 +332,7 @@ export function HeroSection() {
                   <p className="text-xs text-zinc-400 leading-relaxed">
                     {metric.detail}
                   </p>
-                  {/* Animated progress bar */}
-                  <div className="h-1 w-full rounded-full bg-white/[0.06] overflow-hidden pt-0">
+                  <div className="h-1 w-full rounded-full bg-white/[0.06] overflow-hidden">
                     <motion.div
                       initial={{ scaleX: 0 }}
                       whileInView={{ scaleX: metric.fill / 100 }}

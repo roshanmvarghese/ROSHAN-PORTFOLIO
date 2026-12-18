@@ -35,78 +35,126 @@ const badgeTintMap: Record<ProjectItem["accent"], string> = {
   titanium: "bg-white/[0.06] text-zinc-200 border-white/15",
 };
 
-const previewAccentBar: Record<ProjectItem["accent"], string> = {
-  champagne: "from-champagne-300/50 via-champagne-400/25 to-transparent",
-  blue: "from-sky-400/50 via-sky-400/20 to-transparent",
-  emerald: "from-emerald-400/50 via-emerald-400/20 to-transparent",
-  titanium: "from-zinc-300/40 via-zinc-500/15 to-transparent",
-};
-
-function SafariMockupPreview({ project }: { project: ProjectItem }) {
-  return (
-    <motion.div
-      whileHover={{ scale: 1.02, y: -2 }}
-      transition={{ type: "spring", stiffness: 300, damping: 24 }}
-      className="mb-6 rounded-2xl bg-black/70 border border-white/[0.09] overflow-hidden shadow-inner"
-    >
-      {/* Safari Traffic Lights + Address Pill */}
-      <div className="flex items-center justify-between px-3.5 py-2 border-b border-white/[0.06] bg-white/[0.02]">
-        <div className="flex items-center gap-1.5">
-          <span className="h-2 w-2 rounded-full bg-rose-400/70" />
-          <span className="h-2 w-2 rounded-full bg-amber-300/70" />
-          <span className="h-2 w-2 rounded-full bg-emerald-400/70" />
-        </div>
-        <div className="px-3 py-0.5 rounded-full bg-white/[0.05] text-[10px] font-medium text-zinc-400 truncate max-w-[160px]">
-          {project.mockupLabel ?? project.title}
-        </div>
-        <span className="w-6" />
-      </div>
-
-      {/* Animated Glass UI Stage */}
-      <div className="relative p-3.5 h-24 flex flex-col justify-between overflow-hidden">
+function ProjectSignatureVisual({ project }: { project: ProjectItem }) {
+  if (project.id === "svonco") {
+    return (
+      <div className="mb-6 relative h-32 rounded-2xl bg-black/75 border border-champagne-400/20 overflow-hidden flex items-center justify-between px-5">
         <div
-          className={`absolute inset-0 bg-gradient-to-br ${previewAccentBar[project.accent]} opacity-35`}
+          aria-hidden="true"
+          className="absolute inset-0 bg-[radial-gradient(circle_at_75%_50%,rgba(212,175,55,0.22),transparent_60%)]"
         />
-        <div className="relative z-10 flex items-center justify-between gap-2">
-          <div className="h-2.5 w-20 rounded-full bg-white/25" />
-          <div className="h-4 w-12 rounded-full bg-white/10 border border-white/15" />
+        <div className="relative z-10 space-y-1">
+          <span className="text-[10px] font-mono uppercase tracking-[0.22em] text-champagne-300">
+            01 // PLATFORM
+          </span>
+          <p className="font-display text-lg font-semibold text-white">
+            SVONCO
+          </p>
+          <p className="text-[11px] text-zinc-400">Edge Web Architecture</p>
         </div>
 
-        <div className="relative z-10 grid grid-cols-3 gap-2">
+        {/* Kinetic Orbital Emblem */}
+        <div className="relative z-10 h-20 w-20 flex items-center justify-center">
           <motion.div
-            animate={{ opacity: [0.45, 0.85, 0.45] }}
-            transition={{ duration: 3.4, repeat: Infinity, ease: "easeInOut" }}
-            className="h-8 rounded-xl bg-white/[0.07] border border-white/[0.08]"
+            animate={{ rotate: 360 }}
+            transition={{ duration: 18, repeat: Infinity, ease: "linear" }}
+            className="absolute inset-0 rounded-full border border-dashed border-champagne-300/40"
           />
           <motion.div
-            animate={{ opacity: [0.6, 0.95, 0.6] }}
-            transition={{
-              duration: 3.4,
-              delay: 0.4,
-              repeat: Infinity,
-              ease: "easeInOut",
-            }}
-            className="h-8 rounded-xl bg-white/[0.1] border border-white/[0.12]"
+            animate={{ rotate: -360 }}
+            transition={{ duration: 12, repeat: Infinity, ease: "linear" }}
+            className="absolute inset-2.5 rounded-full border border-champagne-200/30"
           />
-          <motion.div
-            animate={{ opacity: [0.45, 0.85, 0.45] }}
-            transition={{
-              duration: 3.4,
-              delay: 0.8,
-              repeat: Infinity,
-              ease: "easeInOut",
-            }}
-            className="h-8 rounded-xl bg-white/[0.07] border border-white/[0.08]"
-          />
+          <span className="font-display text-sm font-bold text-champagne-200">
+            SV
+          </span>
         </div>
       </div>
-    </motion.div>
+    );
+  }
+
+  if (project.id === "clarity") {
+    return (
+      <div className="mb-6 relative h-32 rounded-2xl bg-black/75 border border-sky-400/20 overflow-hidden flex items-center justify-between px-5">
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-[radial-gradient(circle_at_75%_50%,rgba(56,189,248,0.20),transparent_60%)]"
+        />
+        <div className="relative z-10 space-y-1">
+          <span className="text-[10px] font-mono uppercase tracking-[0.22em] text-sky-300">
+            02 // INITIATIVE
+          </span>
+          <p className="font-display text-lg font-semibold text-white">
+            CLARITY
+          </p>
+          <p className="text-[11px] text-zinc-400">Community Outreach Hub</p>
+        </div>
+
+        {/* Radial Sonar Pulse */}
+        <div className="relative z-10 h-20 w-20 flex items-center justify-center">
+          <motion.span
+            animate={{ scale: [0.85, 1.35], opacity: [0.6, 0] }}
+            transition={{ duration: 2.6, repeat: Infinity, ease: "easeOut" }}
+            className="absolute inset-2 rounded-full border border-sky-400/60"
+          />
+          <motion.span
+            animate={{ scale: [0.85, 1.35], opacity: [0.6, 0] }}
+            transition={{
+              duration: 2.6,
+              delay: 1.1,
+              repeat: Infinity,
+              ease: "easeOut",
+            }}
+            className="absolute inset-2 rounded-full border border-sky-300/50"
+          />
+          <span className="h-9 w-9 rounded-full bg-sky-400/20 border border-sky-300/40 flex items-center justify-center font-display text-xs font-semibold text-sky-200">
+            CL
+          </span>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="mb-6 relative h-32 rounded-2xl bg-black/75 border border-emerald-400/20 overflow-hidden flex items-center justify-between px-5">
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-[radial-gradient(circle_at_75%_50%,rgba(52,211,153,0.18),transparent_60%)]"
+      />
+      <div className="relative z-10 space-y-1">
+        <span className="text-[10px] font-mono uppercase tracking-[0.22em] text-emerald-300">
+          03 // CLIENT SITE
+        </span>
+        <p className="font-display text-lg font-semibold text-white">
+          KULATHUMKAL
+        </p>
+        <p className="text-[11px] text-zinc-400">Commercial Web Presence</p>
+      </div>
+
+      {/* Industrial Elevation Bars */}
+      <div className="relative z-10 flex items-end gap-1.5 h-14 px-2">
+        {[0.55, 0.9, 0.7, 1].map((h, i) => (
+          <motion.span
+            key={i}
+            animate={{ scaleY: [h, Math.min(1, h + 0.15), h] }}
+            transition={{
+              duration: 2.4,
+              delay: i * 0.2,
+              repeat: Infinity,
+              ease: "easeInOut",
+            }}
+            style={{ height: `${h * 48}px` }}
+            className="w-2.5 origin-bottom rounded-t-md bg-gradient-to-t from-emerald-500/40 to-emerald-300"
+          />
+        ))}
+      </div>
+    </div>
   );
 }
 
 function EnterpriseArchitecturePreview() {
   return (
-    <div className="mb-6 rounded-2xl bg-black/70 border border-white/[0.09] p-3.5 h-[126px] flex flex-col justify-between overflow-hidden">
+    <div className="mb-6 rounded-2xl bg-black/70 border border-white/[0.09] p-3.5 h-32 flex flex-col justify-between overflow-hidden">
       <div className="flex items-center justify-between text-[10px] font-mono text-zinc-500">
         <span>SYSTEM ARCHITECTURE</span>
         <span className="inline-flex items-center gap-1 text-emerald-400">
@@ -120,7 +168,6 @@ function EnterpriseArchitecturePreview() {
           API Layer
         </div>
 
-        {/* Pulsing flow connector */}
         <div className="relative flex-1 h-px bg-white/15 overflow-hidden">
           <motion.div
             animate={{ x: ["-100%", "220%"] }}
@@ -278,11 +325,11 @@ export function ProjectsSection() {
                     )}
                   </div>
 
-                  {/* Interactive Visual Preview */}
+                  {/* Custom Bespoke Project Visual */}
                   {project.isCompanyProject ? (
                     <EnterpriseArchitecturePreview />
                   ) : (
-                    <SafariMockupPreview project={project} />
+                    <ProjectSignatureVisual project={project} />
                   )}
 
                   {/* Category & Title */}

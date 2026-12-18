@@ -267,7 +267,7 @@ export const services = [
     number: "03",
     title: "Websites & Full-Stack Web Apps",
     description:
-      "Apple-grade responsive websites and interactive web applications engineered for brand authority, smooth Framer Motion experiences, and cross-platform speed.",
+      "Precision-engineered responsive websites and interactive web applications crafted for brand authority, fluid motion, and cross-platform speed.",
     deliverables: [
       "Custom UI/UX across mobile, tablet & desktop",
       "Scalable SaaS portals & client dashboards",
